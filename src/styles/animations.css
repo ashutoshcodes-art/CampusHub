@@ -1,0 +1,43 @@
+/* ============================================================
+   CampusHub — animations.css
+   Keyframes + animation utility classes
+   ============================================================ */
+
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes floatSlow { 0%,100% { transform: translate(0,0); } 50% { transform: translate(10px,-20px); } }
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes rippleAnim { to { transform: scale(3); opacity: 0; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes growBar { from { height: 0; } }
+@keyframes spinLoader { to { transform: rotate(360deg); } }
+
+.animate-float { animation: floatY 6s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 10s ease-in-out infinite; }
+.fade-in { animation: fadeIn 0.5s ease both; }
+.scale-in { animation: scaleIn 0.35s cubic-bezier(.2,.8,.2,1) both; }
+.slide-up { animation: slideUp 0.5s cubic-bezier(.2,.8,.2,1) both; }
+.spin-slow { animation: spinSlow 18s linear infinite; }
+
+/* Staggered reveal-on-load: elements start hidden, JS adds .in-view */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.8,.2,1); }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Page transition wrapper */
+.page-enter { animation: fadeIn 0.4s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
